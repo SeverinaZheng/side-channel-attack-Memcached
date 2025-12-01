@@ -1,0 +1,7 @@
+memcaslap -s 127.0.0.1:11211 -F ./warm_up.cfg -t 10s
+python slab_class_count.py 120&  ./client_access 128 30 90 --quiet &
+gcc -Wall -o background_flush_attacker background_flush_attacker.c -lmemcached -lrt -lpthread | ./background_flush_attacker 20
+gcc -Wall -o background_flush_attacker background_flush_attacker.c -lmemcached -lrt -lpthread
+./background_flush_attacker  60& ./huge_flush_attacker xNz1XgNScgj9tpiXAgDslZSYFVHaLL78nxXaDATFG2CZhKKFQdVZ2DNxnkvYUrU5OH5f7OIBEaoJKYcq1YgSpRdC0zoIQ6DsDwxy95XB3bbDZdRPZVxdBADpXSVBOmTg 128 30
+python plot_attacker_client_compare.py ./client_access.timestamp ./attacker_guess.timestamp --max-time 80
+python plot_slab_class_count.py --max-time 80
